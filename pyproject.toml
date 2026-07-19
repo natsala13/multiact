@@ -1,0 +1,62 @@
+[tool.ruff]
+# Set the maximum line length to 120
+line-length = 120
+
+# Enable auto-fixing of violations when possible
+fix = true
+
+# Select which rules to enable
+# You can customize these based on your preferences
+select = [
+    "E",  # pycodestyle errors
+    "W",  # pycodestyle warnings
+    "F",  # pyflakes
+    "I",  # isort
+]
+
+# Ignore specific rules if needed
+ignore = []
+
+# Exclude certain directories or files
+exclude = [
+    ".git",
+    "__pycache__",
+    "*.egg-info",
+    ".venv",
+    ".mypy_cache",
+    ".pytest_cache",
+]
+
+[tool.ruff.format]
+# Use single quotes for strings
+quote-style = "single"
+
+# Use 4 spaces for indentation
+indent-style = "space"
+
+[tool.pylint.format]
+# Set the maximum line length to 120 (same as Ruff)
+max-line-length = 120
+
+[tool.pylint."messages control"]
+# Disable specific pylint messages
+disable = [
+    "too-many-arguments",
+    "too-many-instance-attributes",
+    "expression-not-assigned",
+    "too-many-positional-arguments",
+    "too-many-locals"
+]
+
+[tool.black]
+line-length = 120
+skip-string-normalization = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = [
+    "integration: tests that require GPU and a trained model checkpoint (deselect with '-m not integration')",
+]
+# Show captured output on failure
+log_cli = true
+log_cli_level = "WARNING"

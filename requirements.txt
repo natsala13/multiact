@@ -1,0 +1,7 @@
+git+https://github.com/mattloper/chumpy@9b045ff5d6588a24a0bab52c83f032e2ba433e17  # Chumpy has a compatability bug with python3.11+, fixed here.
+smplx
+numpy
+moviepy
+
+git+https://github.com/openai/CLIP.git
+
